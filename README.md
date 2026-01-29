@@ -1,7 +1,5 @@
-<img src="icon.jpg" width="512" height="512" alt="HMSignalBus Logo">
-
-# HMSignalBus
-HMSignalBus is an event-driven package based on the pub-sub pattern that ensures loosely coupled communication between classes and components. When a signal is fired, all classes and components that subscribe to this signal are notified. In this way, it provides loose coupling between classes and components and provides a more flexible and sustainable architecture.
+# SignalBus
+SignalBus is an event-driven package based on the pub-sub pattern that ensures loosely coupled communication between classes and components. When a signal is fired, all classes and components that subscribe to this signal are notified. In this way, it provides loose coupling between classes and components and provides a more flexible and sustainable architecture.
 
 ## Features
 SignalBus manages signal declarations, subscriptions, and firing.
@@ -24,13 +22,13 @@ SignalBinding is responsible for managing the subscription and invocation of sig
 ## Getting Started
 Install via UPM with git URL
 
-`https://github.com/Emre-Emiroglu/HMSignalBus.git`
+`https://github.com/Emre-Emiroglu/SignalBus.git`
 
 Clone the repository
 ```bash
-git clone https://github.com/Emre-Emiroglu/HMSignalBus.git
+git clone https://github.com/Emre-Emiroglu/SignalBus.git
 ```
-This project is developed using Unity version 6000.0.42f1.
+This project is developed using Unity version 6000.2.6f2.
 
 ## Usage
 To use the HMSignalBus package, you first need to declare a signal type. Then, you can subscribe to the signal and trigger it when necessary.

@@ -1,17 +1,16 @@
 ﻿using System;
 using System.Collections;
-using HMSignalBus.Runtime;
 using NUnit.Framework;
 using UnityEngine.TestTools;
 
-namespace HMSignalBus.Tests.PlayMode
+namespace SignalBus.Tests.PlayMode
 {
     public sealed class SignalBusPlayModeTests
     {
-        private SignalBus _signalBus;
+        private SignalBus.Runtime.SignalBus _signalBus;
 
         [SetUp]
-        public void SetUp() => _signalBus = new SignalBus();
+        public void SetUp() => _signalBus = new SignalBus.Runtime.SignalBus();
 
         [UnityTest]
         public IEnumerator Fire_Signal_ShouldInvokeSubscriber()

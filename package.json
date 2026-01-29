@@ -1,8 +1,8 @@
 {
-  "name": "com.emreemiroglu.hmsignalbus",
+  "name": "com.emreemiroglu.signalbus",
   "version": "1.0.0",
-  "displayName": "HMSignalBus",
-  "description": "HMSignalBus is an event-driven and pub-sub pattern based package that provides loosely coupled communication between classes and components via signals.",
+  "displayName": "SignalBus",
+  "description": "SignalBus is an event-driven and pub-sub pattern based package that provides loosely coupled communication between classes and components via signals.",
   "icon": "icon.png",
   "author": {
     "name": "Emre Emiroglu",
@@ -18,6 +18,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Emre-Emiroglu/HMSignalBus.git"
+    "url": "https://github.com/Emre-Emiroglu/SignalBus.git"
   }
 }

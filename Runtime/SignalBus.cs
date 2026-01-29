@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Concurrent;
 
-namespace HMSignalBus.Runtime
+namespace SignalBus.Runtime
 {
     /// <summary>
     /// Manages signal declarations, subscriptions, and firing within the SignalBus.

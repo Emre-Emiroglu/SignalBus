@@ -1,15 +1,14 @@
 ﻿using System;
-using HMSignalBus.Runtime;
 using NUnit.Framework;
 
-namespace HMSignalBus.Tests.EditMode
+namespace SignalBus.Tests.EditMode
 {
     public sealed class SignalBusEditModeTests
     {
-        private SignalBus _signalBus;
+        private SignalBus.Runtime.SignalBus _signalBus;
 
         [SetUp]
-        public void SetUp() => _signalBus = new SignalBus();
+        public void SetUp() => _signalBus = new SignalBus.Runtime.SignalBus();
 
         [Test]
         public void DeclareSignal_ShouldStoreSignalBinding()

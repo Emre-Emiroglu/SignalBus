@@ -1,6 +1,6 @@
 {
-    "name": "HMSignalBus.Runtime",
-    "rootNamespace": "HMSignalBus.Runtime",
+    "name": "SignalBus.Runtime",
+    "rootNamespace": "SignalBus.Runtime",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

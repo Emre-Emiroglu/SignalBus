@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace HMSignalBus.Runtime
+namespace SignalBus.Runtime
 {
     /// <summary>
     /// Provides utility methods for managing the SignalBus.

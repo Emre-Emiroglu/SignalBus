@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace HMSignalBus.Runtime
+namespace SignalBus.Runtime
 {
     /// <summary>
     /// Represents a binding for signals, managing subscribers and their priorities.
