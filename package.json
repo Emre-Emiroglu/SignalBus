@@ -1,8 +1,8 @@
 {
   "name": "com.emreemiroglu.signalbus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "SignalBus",
-  "description": "SignalBus is an event-driven and pub-sub pattern based package that provides loosely coupled communication between classes and components via signals.",
+  "description": "SignalBus is an event-driven and pub-sub pattern based package that provides loosely coupled communication between classes and components via signals. Ships with an AI agent skill.",
   "icon": "icon.png",
   "author": {
     "name": "Emre Emiroglu",
@@ -14,7 +14,10 @@
     "pub-sub",
     "signal",
     "communication",
-    "unity"
+    "unity",
+    "ai",
+    "claude",
+    "skill"
   ],
   "repository": {
     "type": "git",

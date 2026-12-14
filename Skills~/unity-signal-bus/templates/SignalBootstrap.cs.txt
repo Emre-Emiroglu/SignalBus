@@ -1,0 +1,23 @@
+using SignalBus.Runtime;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Creates the static SignalBusUtilities bus and declares every signal before the first scene loads
+    /// (also with domain reload disabled). Use only with the static facade.
+    /// </summary>
+    public static class SignalBootstrap
+    {
+        #region Core
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Initialize()
+        {
+            SignalBusUtilities.Initialize();
+
+            SignalBusUtilities.DeclareSignal<__SIGNAL__Signal>();
+            // TODO: one DeclareSignal per signal type.
+        }
+        #endregion
+    }
+}
