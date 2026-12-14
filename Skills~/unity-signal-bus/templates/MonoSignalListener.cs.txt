@@ -1,0 +1,35 @@
+using SignalBus.Runtime;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// MonoBehaviour that listens to __SIGNAL__Signal through the static SignalBusUtilities facade.
+    /// Subscribes while enabled; keep it on an object that stays active while it must listen.
+    /// </summary>
+    public sealed class __LISTENER__ : MonoBehaviour
+    {
+        #region Cycle
+        private void OnEnable() => SetSubscriptions(true);
+        private void OnDisable() => SetSubscriptions(false);
+        #endregion
+
+        #region Core
+        private void SetSubscriptions(bool isSubscribed)
+        {
+            // Same method and same priority in both branches (never a lambda).
+            if (isSubscribed)
+                SignalBusUtilities.Subscribe<__SIGNAL__Signal>(On__SIGNAL__Signal);
+            else
+                SignalBusUtilities.Unsubscribe<__SIGNAL__Signal>(On__SIGNAL__Signal);
+        }
+        #endregion
+
+        #region SignalReceivers
+        private void On__SIGNAL__Signal(__SIGNAL__Signal signal)
+        {
+            // TODO: react to the signal.
+        }
+        #endregion
+    }
+}

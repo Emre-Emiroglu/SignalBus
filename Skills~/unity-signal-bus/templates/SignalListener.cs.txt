@@ -1,0 +1,41 @@
+using System;
+// VContainer: add `using VContainer.Unity;` and `IInitializable` to the base list, then RegisterEntryPoint<__LISTENER__>().
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Plain C# listener for __SIGNAL__Signal on an injected bus.
+    /// Call Initialize() once after construction and Dispose() when done (or let the DI container do it).
+    /// </summary>
+    public sealed class __LISTENER__ : IDisposable
+    {
+        #region ReadonlyFields
+        // Full name: a bare `SignalBus` resolves to the namespace (CS0118).
+        private readonly SignalBus.Runtime.SignalBus _signalBus;
+        #endregion
+
+        #region Constructor
+        public __LISTENER__(SignalBus.Runtime.SignalBus signalBus) => _signalBus = signalBus;
+        #endregion
+
+        #region Core
+        public void Initialize() => SetSubscriptions(true);
+        public void Dispose() => SetSubscriptions(false);
+        private void SetSubscriptions(bool isSubscribed)
+        {
+            // Same method and same priority in both branches (never a lambda).
+            if (isSubscribed)
+                _signalBus.Subscribe<__SIGNAL__Signal>(On__SIGNAL__Signal);
+            else
+                _signalBus.Unsubscribe<__SIGNAL__Signal>(On__SIGNAL__Signal);
+        }
+        #endregion
+
+        #region SignalReceivers
+        private void On__SIGNAL__Signal(__SIGNAL__Signal signal)
+        {
+            // TODO: react to the signal; fire follow-up signals with _signalBus.Fire(...).
+        }
+        #endregion
+    }
+}

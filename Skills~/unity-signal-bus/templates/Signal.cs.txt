@@ -1,0 +1,17 @@
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Fired when __DESCRIPTION__. Declare it once (bootstrap / scope) before anyone subscribes or fires it.
+    /// </summary>
+    public readonly struct __SIGNAL__Signal
+    {
+        #region Properties
+        // TODO: payload as get-only properties. Remove the constructor for a payload-less signal.
+        public int Value { get; }
+        #endregion
+
+        #region Constructor
+        public __SIGNAL__Signal(int value) => Value = value;
+        #endregion
+    }
+}

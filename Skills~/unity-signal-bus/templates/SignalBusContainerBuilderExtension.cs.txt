@@ -1,0 +1,26 @@
+using VContainer;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// VContainer helpers for SignalBus. RegisterSignalBus in the root (application) scope only;
+    /// DeclareSignal in any scope, BEFORE the scope's first RegisterEntryPoint (build callbacks run in order).
+    /// </summary>
+    public static class SignalBusContainerBuilderExtension
+    {
+        #region Executes
+        public static void RegisterSignalBus(this IContainerBuilder builder) =>
+            builder.Register<SignalBus.Runtime.SignalBus>(Lifetime.Singleton).AsSelf();
+
+        public static void DeclareSignal<TSignal>(this IContainerBuilder builder) =>
+            builder.RegisterBuildCallback(container =>
+            {
+                SignalBus.Runtime.SignalBus signalBus = container.Resolve<SignalBus.Runtime.SignalBus>();
+
+                // Scene scopes are rebuilt on every scene load; the bus (root scope) keeps its declarations.
+                if (!signalBus.HasDeclared<TSignal>())
+                    signalBus.DeclareSignal<TSignal>();
+            });
+        #endregion
+    }
+}

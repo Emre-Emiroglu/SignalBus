@@ -44,13 +44,15 @@ namespace SignalBus.Runtime
         }
         
         /// <summary>
-        /// Invokes all subscribers synchronously.
+        /// Invokes all subscribers synchronously, highest priority first.
+        /// Each priority group is copied right before it is invoked, so receivers can subscribe or unsubscribe
+        /// while the signal is being fired without breaking the iteration.
         /// </summary>
         /// <param name="signal">The signal instance.</param>
         public void Invoke<TSignal>(TSignal signal)
         {
             foreach (KeyValuePair<int, List<Delegate>> receivers in _receivers.OrderByDescending(kvp => kvp.Key))
-                foreach (Delegate receiver in receivers.Value)
+                foreach (Delegate receiver in receivers.Value.ToArray())
                    ((Action<TSignal>)receiver).Invoke(signal);
         }
 
